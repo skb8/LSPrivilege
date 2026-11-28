@@ -26,6 +26,8 @@ class ManagerScannerTest {
             listOf(
                 "me.weishu.kernelsu",
                 "me.weishu.kernelsu.pr",
+                "com.sukisu.nova.pr",
+                "com.sukisu.nova",
                 "com.sukisu.ultra.pr",
                 "com.sukisu.ultra",
                 "com.resukisu.resukisu",

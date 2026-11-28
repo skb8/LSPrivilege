@@ -1038,11 +1038,11 @@ class AndroidLSPrivilegeRepository(context: Context) : LSPrivilegeRepository {
 
     private fun firstValidProperty(vararg keys: String): String? = keys.asSequence().firstNotNullOfOrNull { validDeviceName(systemProperty(it)) }
 
-    /** First manager daemon binary (libksud.so / libapd.so) in resolvePackages order, or null. */
+    /** First supported manager daemon binary in resolvePackages order, or null. */
     private fun resolveKsudPath(onLog: (String) -> Unit): File? =
         ManagerScanner.resolveDaemonBinary(appContext.packageManager, selectedManagerPackage())
             ?: run {
-                onLog("<k> no manager app with libksud.so / libapd.so found")
+                onLog("<k> no manager app with a supported ksud / apd binary found")
                 null
             }
 

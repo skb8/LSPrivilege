@@ -6,7 +6,7 @@ LSPrivilege 是一款面向 Android 的模块化内核临时提权工具，用�
 
 ## 使用
 
-1. 从 [KernelSU](https://github.com/tiann/KernelSU)、[SukiSU Ultra](https://github.com/SukiSU-Ultra/SukiSU-Ultra)、[BakaSU/ReSukiSU](https://github.com/Baka-SU/BakaSU)、[KowSU](https://github.com/KOWX712/KernelSU) 或 [APatch](https://github.com/bmax121/APatch) 下载并安装管理器 APK。
+1. 从 [KernelSU](https://github.com/tiann/KernelSU)、[SukiSU Nova](https://git.zako.shirkneko.top:20004/shirkneko/SukiSU)、[SukiSU Ultra](https://github.com/SukiSU-Ultra/SukiSU-Ultra)、[BakaSU/ReSukiSU](https://github.com/Baka-SU/BakaSU)、[KowSU](https://github.com/KOWX712/KernelSU) 或 [APatch](https://github.com/bmax121/APatch) 下载并安装管理器 APK。
 2. 安装 LSPrivilege APK 并打开。
 3. 确认内核受支持后，点击 **执行**。
 
@@ -14,7 +14,9 @@ LSPrivilege 是一款面向 Android 的模块化内核临时提权工具，用�
 
 如果启用了 Shizuku，请先通过 ADB 启动，再运行 LSPrivilege。点击 LSPrivilege 的状态卡授权。
 
-任何自带 `libksud.so` 或 `libapd.so` 的 root 管理器都可提供 `ksud`/`apd` 用于加载模块。内置列表（KernelSU、SukiSU Ultra、ReSukiSU、BakaSU、KowSU、APatch）会自动检测；其他管理器可在 **设置 → 根管理器** 中手动选择。缺 `ksud`/`apd` 时 W1/W2 仍可拿到 uid 0，但不会加载模块。
+任何自带 `libksud.so` 或 `libapd.so` 的 root 管理器都可提供 `ksud`/`apd` 用于加载模块。内置列表（KernelSU、SukiSU Nova、SukiSU Ultra、ReSukiSU、BakaSU、KowSU、APatch）会自动检测；其他管理器可在 **设置 → 根管理器** 中手动选择。缺 `ksud`/`apd` 时 W1/W2 仍可拿到 uid 0，但不会加载模块。
+
+SukiSU Nova 正式版和 PR 版管理器支持自动检测，包括随机命名 ksud 库的 APK。应用通过 ELF 可执行文件头和 ksud 命令字符串识别 arm64 守护程序，并将其路径交给现有加载器。这不代表内核兼容性已获验证；加载结果仍需真机验证。
 
 ## 添加内核 profile
 

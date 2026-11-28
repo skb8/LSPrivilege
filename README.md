@@ -6,7 +6,7 @@ LSPrivilege is a modular Android kernel privilege-escalation app for gaining tem
 
 ## Use the app
 
-1. Install a root manager APK from [KernelSU](https://github.com/tiann/KernelSU), [SukiSU Ultra](https://github.com/SukiSU-Ultra/SukiSU-Ultra), [BakaSU/ReSukiSU](https://github.com/Baka-SU/BakaSU), [KowSU](https://github.com/KOWX712/KernelSU), or [APatch](https://github.com/bmax121/APatch).
+1. Install a root manager APK from [KernelSU](https://github.com/tiann/KernelSU), [SukiSU Nova](https://git.zako.shirkneko.top:20004/shirkneko/SukiSU), [SukiSU Ultra](https://github.com/SukiSU-Ultra/SukiSU-Ultra), [BakaSU/ReSukiSU](https://github.com/Baka-SU/BakaSU), [KowSU](https://github.com/KOWX712/KernelSU), or [APatch](https://github.com/bmax121/APatch).
 2. Install the LSPrivilege APK and open it.
 3. Check that your kernel is supported, then tap **Run**.
 
@@ -14,7 +14,9 @@ Support requires an exact `uname -r` match. Check the [supported devices](docs/k
 
 If Shizuku is enabled, start it with ADB before running LSPrivilege. Tap LSPrivilege's status card to grant access.
 
-Any root manager that ships `libksud.so` or `libapd.so` provides `ksud`/`apd` for module loading. The built-in list (KernelSU, SukiSU Ultra, ReSukiSU, BakaSU, KowSU, APatch) is auto-detected, and other managers can be picked in **Settings → Root manager**. Without `ksud`/`apd`, W1/W2 still grant uid 0 but no module is loaded.
+Any root manager that ships `libksud.so` or `libapd.so` provides `ksud`/`apd` for module loading. The built-in list (KernelSU, SukiSU Nova, SukiSU Ultra, ReSukiSU, BakaSU, KowSU, APatch) is auto-detected, and other managers can be picked in **Settings → Root manager**. Without `ksud`/`apd`, W1/W2 still grant uid 0 but no module is loaded.
+
+SukiSU Nova release and PR managers are auto-detected, including APKs with a randomized ksud library name. The app identifies the arm64 daemon by its ELF executable header and ksud command strings, then passes its path to the existing loader. This does not establish kernel compatibility; loading still requires device verification.
 
 ## Add a kernel profile
 

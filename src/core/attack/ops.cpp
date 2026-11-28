@@ -246,6 +246,7 @@ namespace lsprivilege::attack {
             "for p in \\\n"
             "  '*/me.weishu.kernelsu.pr*/lib/arm64/libksud.so' \\\n"
             "  '*/me.weishu.kernelsu-*/lib/arm64/libksud.so' \\\n"
+            "  '*/com.sukisu.nova*/lib/arm64/libksud.so' \\\n"
             "  '*/com.sukisu.ultra*/lib/arm64/libksud.so' \\\n"
             "  '*/com.resukisu.resukisu*/lib/arm64/libksud.so' \\\n"
             "  '*/org.bakasu.bakasu-*/lib/arm64/libksud.so' \\\n"
